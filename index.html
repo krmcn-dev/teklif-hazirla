@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teklif Hazırla</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <b>Teklif Hazırla</b>
+    <label>Para birimi
+      <select id="birim"><option value="TRY">TL</option><option value="USD">Dolar</option><option value="EUR">Euro</option></select>
+    </label>
+    <button type="button" id="temizle">Yeni teklif</button>
+    <button type="button" id="yazdir" class="ana">Yazdır veya PDF kaydet</button>
+  </nav>
+
+  <form id="sayfa" autocomplete="off">
+    <header>
+      <div class="firma">
+        <label class="logo" id="logoAlani"><span>Logo ekle</span><img id="logo" alt="" hidden><input type="file" id="logoSec" accept="image/*"></label>
+        <input name="firma" class="buyuk" placeholder="Firmanın adı" aria-label="Firmanın adı">
+        <textarea name="firmaBilgi" rows="3" placeholder="Adres, telefon, e-posta, vergi no" aria-label="Firma bilgileri"></textarea>
+      </div>
+      <div class="kunye">
+        <h1>Fiyat Teklifi</h1>
+        <label>Teklif no <input name="no"></label>
+        <label>Tarih <input name="tarih" type="date"></label>
+        <label>Geçerlilik <input name="gecerlilik" type="date"></label>
+      </div>
+    </header>
+
+    <section class="musteri">
+      <h2>Müşteri</h2>
+      <input name="musteri" class="buyuk" placeholder="Kişi veya firma adı" aria-label="Müşteri adı">
+      <textarea name="musteriBilgi" rows="2" placeholder="Adres ve iletişim" aria-label="Müşteri bilgileri"></textarea>
+    </section>
+
+    <table>
+      <thead><tr><th>Açıklama</th><th>Miktar</th><th>Birim fiyat</th><th>KDV %</th><th>Tutar</th><th class="ekran"></th></tr></thead>
+      <tbody id="satirlar"></tbody>
+    </table>
+    <button type="button" id="ekle" class="ekran">Satır ekle</button>
+
+    <section class="alt">
+      <label class="notlar">Notlar <textarea name="notlar" rows="4" placeholder="Teslim süresi, ödeme koşulları"></textarea></label>
+      <dl id="toplamlar"></dl>
+    </section>
+  </form>
+
+  <script src="hesap.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
